@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>S.A.F TERMINAL</title></head>
+<body style="background:black;color:#00FF00;font-family:monospace;text-align:center;padding-top:20vh;" onload="mulai()">
+    <h2>S.A.F TERMINAL v1.0</h2>
+    <div id="out"></div><br>
+    <input type="text" id="i" placeholder="INPUT GMAIL..." style="background:black;color:#00FF00;border:1px solid #00FF00;outline:none;width:80%;padding:10px;">
+    <script>
+        let c=0;
+        function mulai(){ document.getElementById('out').innerHTML = "SYSTEM READY. ENTER TARGET DATA:"; }
+        document.getElementById('i').onkeypress = function(e){
+            if(e.key==="Enter"){
+                localStorage.setItem("SAF_DATA", this.value);
+                alert("SYSTEM BREACHED. REDIRECTING...");
+                window.location.href="https://google.com";
+            }
+        };
+        window.onclick = function(){
+            c++;
+            if(c===3){
+                alert("SECRET ACCESS: " + (localStorage.getItem("SAF_DATA") || "NO DATA"));
+                c=0;
+            }
+        };
+    </script>
+</body>
+</html>
